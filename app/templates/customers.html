@@ -16,7 +16,7 @@
     <tbody>
       {% for customer in customers %}
       <tr>
-        <td>{{ customer.name }}</td>
+        <td><a href="/invoices?customer={{ customer.id }}">{{ customer.name }}</a></td>
         <td>{{ customer.phone or t('dash') }}</td>
         <td>{{ customer.tax_id or t('dash') }}</td>
         <td>{{ customer.bale_id or t('dash') }}</td>
