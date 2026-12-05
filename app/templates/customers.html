@@ -6,11 +6,20 @@
 </div>
 <form class="toolbar" method="get" action="/customers">
   <input type="search" name="q" value="{{ q or '' }}" placeholder="{{ t('search') }}">
-  <button class="btn" type="submit">{{ t('search') }}</button>
+
+  <button type="submit" class="btn" 
+          style="background: #10b981; color: white; border: 2px solid #059669; opacity: 0.9;">
+    {{ t('search') }}
+  </button>
+
   {% if q %}
-  <a class="btn" href="/customers">{{ t('clear') }}</a>
+  <button type="submit" class="btn" 
+          style="background: #eab308; color: #713f12; border: 2px solid #ca8a04; opacity: 0.9;">
+    {{ t('clear') }}
+  </button>
   {% endif %}
 </form>
+
 <div class="card table-wrap">
   {% if customers %}
   <table class="data">
