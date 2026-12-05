@@ -1296,18 +1296,19 @@ def contract_payments(request: Request, contract_id: int, term_id: int):
         return redirect(f"/contracts/{contract_id}?m=saved")
 
 
-@app.get("/customers", response_class=HTMLResponse)
-def customers_list(request: Request, q: str = ""):
+@app.get("/customers")
+def customer_list(request: Request):
+    q = request.query_params.get("q", "").strip()
     with session() as db:
-        query = db.query(Customer)
-        q = q.strip()
         if q:
-            query = query.filter(Customer.name.ilike(f"%{q}%"))
-        customers = query.order_by(Customer.name).all()
-        return html(request, "customers.html",
-                    customers=customers,
-                    q=q)
-
+            customers = db.scalars(
+                select(Customer)
+                .where(Customer.name.ilike(f"%{q}%"))
+                .order_by(Customer.name)
+            ).all()
+        else:
+            customers = db.scalars(select(Customer).order_by(Customer.name)).all()
+        return html(request, "customers.html", customers=customers, q=q)
 
 
 @app.get("/customers/new")

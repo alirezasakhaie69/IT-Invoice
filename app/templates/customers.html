@@ -5,17 +5,11 @@
   <a class="btn btn-primary" href="/customers/new">{{ t('new_customer') }}</a>
 </div>
 
-<form class="toolbar" method="get" action="/customers">
+<form class="invoice-filters" method="get" action="/customers">
   <input type="search" name="q" value="{{ q or '' }}" placeholder="{{ t('search') }}">
-
-  <button type="submit" class="btn btn-primary">
-    {{ t('search') }}
-  </button>
-
+  <button type="submit" class="btn btn-primary btn-small">{{ t('search') }}</button>
   {% if q %}
-  <button type="submit" class="btn btn-secondary">
-    {{ t('clear') }}
-  </button>
+  <a href="/customers" class="btn btn-secondary btn-small">{{ t('clear') }}</a>
   {% endif %}
 </form>
 
@@ -36,10 +30,10 @@
       {% for customer in customers %}
       <tr>
         <td><a href="/invoices?customer={{ customer.id }}">{{ customer.name }}</a></td>
-        <td>{{ customer.phone or t('dash') }}</td>
-        <td>{{ customer.tax_id or t('dash') }}</td>
-        <td>{{ customer.bale_id or t('dash') }}</td>
-        <td>{{ customer.telegram_id or t('dash') }}</td>
+        <td>{{ customer.phone or '-' }}</td>
+        <td>{{ customer.tax_id or '-' }}</td>
+        <td>{{ customer.bale_id or '-' }}</td>
+        <td>{{ customer.telegram_id or '-' }}</td>
         <td class="actions">
           <a class="btn btn-tint btn-small" href="/customers/{{ customer.id }}/edit">{{ t('edit') }}</a>
           <form method="post" action="/customers/{{ customer.id }}/delete">
