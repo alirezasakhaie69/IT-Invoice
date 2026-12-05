@@ -4,28 +4,32 @@
   <h1>{{ t('customers') }}</h1>
   <a class="btn btn-primary" href="/customers/new">{{ t('new_customer') }}</a>
 </div>
+
 <form class="toolbar" method="get" action="/customers">
   <input type="search" name="q" value="{{ q or '' }}" placeholder="{{ t('search') }}">
 
-  <button type="submit" class="btn" 
-          style="background: #10b981; color: white; border: 2px solid #059669; opacity: 0.95;">
+  <button type="submit" class="btn btn-primary">
     {{ t('search') }}
   </button>
 
   {% if q %}
-  <button type="submit" class="btn" 
-          style="background: #eab308; color: #713f12; border: 2px solid #ca8a04; opacity: 0.95;">
+  <button type="submit" class="btn btn-secondary">
     {{ t('clear') }}
   </button>
   {% endif %}
 </form>
+
 <div class="card table-wrap">
   {% if customers %}
   <table class="data">
     <thead>
       <tr>
-        <th>{{ t('name') }}</th><th>{{ t('phone') }}</th><th>{{ t('tax_id') }}</th>
-        <th>{{ t('bale_id') }}</th><th>{{ t('telegram_id') }}</th><th></th>
+        <th>{{ t('name') }}</th>
+        <th>{{ t('phone') }}</th>
+        <th>{{ t('tax_id') }}</th>
+        <th>{{ t('bale_id') }}</th>
+        <th>{{ t('telegram_id') }}</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
