@@ -6,7 +6,7 @@
 </div>
 
 <form class="invoice-filters" method="get" action="/customers">
-  <input type="search" name="q" value="{{ q or '' }}" placeholder="{{ t('search') }}">
+  <input class="input" type="search" name="q" value="{{ q or '' }}" placeholder="{{ t('search') }}">
   <button type="submit" class="btn btn-primary btn-small">{{ t('search') }}</button>
   {% if q %}
   <a href="/customers" class="btn btn-secondary btn-small">{{ t('clear') }}</a>
