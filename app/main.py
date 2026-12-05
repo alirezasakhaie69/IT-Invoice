@@ -8,7 +8,7 @@ from datetime import date
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlparse
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Depends
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -1297,19 +1297,20 @@ def contract_payments(request: Request, contract_id: int, term_id: int):
 
 
 @app.get("/customers", response_class=HTMLResponse)
-def customers_list(request: Request, q: str = "", db: Session = Depends(get_db)):
-    query = db.query(Customer)
-    q = q.strip()
-    if q:
-        query = query.filter(Customer.name.ilike(f"%{q}%"))
-    customers = query.order_by(Customer.name).all()
-    return templates.TemplateResponse("customers.html", {
-        "request": request,
-        "customers": customers,
-        "q": q,
-        "t": t,
-        "csrf": csrf_token(request),
-    })
+def customers_list(request: Request, q: str = ""):
+    with session() as db:
+        query = db.query(Customer)
+        q = q.strip()
+        if q:
+            query = query.filter(Customer.name.ilike(f"%{q}%"))
+        customers = query.order_by(Customer.name).all()
+        return templates.TemplateResponse("customers.html", {
+            "request": request,
+            "customers": customers,
+            "q": q,
+            "t": t,
+            "csrf": csrf_token(request),
+        })
 
 
 @app.get("/customers/new")
