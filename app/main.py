@@ -1304,12 +1304,9 @@ def customers_list(request: Request, q: str = ""):
         if q:
             query = query.filter(Customer.name.ilike(f"%{q}%"))
         customers = query.order_by(Customer.name).all()
-        return templates.TemplateResponse("customers.html", {
-            "request": request,
+        return html(request, "customers.html", {
             "customers": customers,
             "q": q,
-            "t": t,
-            "csrf": csrf_token(request),
         })
 
 
