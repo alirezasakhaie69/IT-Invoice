@@ -283,6 +283,8 @@ STRINGS = {
         "contract_word": "قرارداد",
         "debt_total": "جمع کل",
         "send_debt_to_admin": "ارسال بدهی به مدیر",
+        "search": "جستجو",
+        "clear": "پاک کردن",
 
 
     },
@@ -570,6 +572,8 @@ STRINGS = {
         "contract_word": "Contract",
         "debt_total": "Total",
         "send_debt_to_admin": "Send debt to admin",
+        "search": "search",
+        "clear": "clear",
 
     },
 }

@@ -4,6 +4,13 @@
   <h1>{{ t('customers') }}</h1>
   <a class="btn btn-primary" href="/customers/new">{{ t('new_customer') }}</a>
 </div>
+<form class="toolbar" method="get" action="/customers">
+  <input type="search" name="q" value="{{ q or '' }}" placeholder="{{ t('search') }}">
+  <button class="btn" type="submit">{{ t('search') }}</button>
+  {% if q %}
+  <a class="btn" href="/customers">{{ t('clear') }}</a>
+  {% endif %}
+</form>
 <div class="card table-wrap">
   {% if customers %}
   <table class="data">
